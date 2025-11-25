@@ -5,6 +5,6 @@ Resources:
     Type: AWS::EC2::Instance
     Properties:
       ImageId: ami-0ae0093476c7a1da6
-      InstanceType: t3.micro
+      InstanceType: t2.miro
       KeyName: WindowsKP
       

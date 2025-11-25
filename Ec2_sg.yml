@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: EC2 instance with Security Group and inbound rules
+
+Resources:
+
+  MySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for EC2 allowing SSH and HTTP
+      VpcId: vpc-0884c4468b553efe4     # <-- replace with your VPC ID
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3389       # RDP
+          ToPort: 3389
+          CidrIp: 0.0.0.0/0  # Allow from anywhere
+        - IpProtocol: tcp
+          FromPort: 80       # HTTP
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443       # Https
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: CloudformationSGroup

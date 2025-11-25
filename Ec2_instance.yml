@@ -1,0 +1,10 @@
+---
+AWSTemplateFormatVersion: 2010-09-09
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0ae0093476c7a1da6
+      InstanceType: t3.micro
+      KeyName: WindowsKP
+      

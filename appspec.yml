@@ -1,0 +1,12 @@
+version: 0.0
+os: linux
+
+files:
+  - source: /website
+    destination: /var/www/html
+
+hooks:
+  BeforeInstall:
+    - location: dep.sh
+      timeout: 300
+      runas: root

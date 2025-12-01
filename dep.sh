@@ -1,10 +1,9 @@
 #!/bin/bash
 
-sudo apt update -y
-sudo apt install apache2 -y
+sudo yum update -y
+sudo yum install -y httpd
 
-# Remove default web page
 sudo rm -f /var/www/html/index.html
 
-# Restart Apache
-sudo systemctl restart apache2
+sudo systemctl start httpd
+sudo systemctl enable httpd

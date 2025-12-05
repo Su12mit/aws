@@ -16,5 +16,10 @@ source venv/bin/activate
 install requirements.txt
 pip install -r /home/ubuntu/django-aws_cicd/requirements.txt
 
+echo "➡️ Running migrations to initialize SQLite DB..."
+python3 manage.py makemigrations --noinput || true
+python3 manage.py migrate --noinput
+
+
 # run server
 screen -d -m python3 manage.py runserver 0:8000
